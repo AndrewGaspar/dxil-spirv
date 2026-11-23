@@ -509,6 +509,7 @@ typedef enum dxil_spv_option
 	DXIL_SPV_OPTION_CONSERVATIVE_SSBO_VECTORIZATION = 56,
 	DXIL_SPV_OPTION_LEGACY_STRUCTURIZER = 57, /* This is immediately deprecated and will be removed at some point. */
 	DXIL_SPV_OPTION_COOPERATIVE_MATRIX_MAINTENANCE_1_SUPPORT = 58, /* This is immediately deprecated and will be removed at some point. */
+	DXIL_SPV_OPTION_INVOCATION_REORDER_HINT_NV = 59,
 	DXIL_SPV_OPTION_INT_MAX = 0x7fffffff
 } dxil_spv_option;
 
@@ -937,6 +938,14 @@ typedef struct dxil_spv_option_cooperative_matrix_maintenance1_support
 	dxil_spv_bool per_element_operations;
 	dxil_spv_bool get_coordinate;
 } dxil_spv_option_cooperative_matrix_maintenance1_support;
+
+/* SPV_NV_shader_invocation_reorder is supported: MaybeReorderThread on a NOP hit object
+ * is emitted as OpReorderThreadWithHintNV instead of the EXT reorder. */
+typedef struct dxil_spv_option_invocation_reorder_hint_nv
+{
+	dxil_spv_option_base base;
+	dxil_spv_bool supported;
+} dxil_spv_option_invocation_reorder_hint_nv;
 
 /* Gets the ABI version used to build this library. Used to detect API/ABI mismatches. */
 DXIL_SPV_PUBLIC_API void dxil_spv_get_version(unsigned *major, unsigned *minor, unsigned *patch);
